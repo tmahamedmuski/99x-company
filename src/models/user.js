@@ -9,45 +9,41 @@ class User {
     this.password = password;
     this.isAdmin = isAdmin;
     this.securityQuestions = securityQuestions;
-    
-    
   }
 
-  validate = () => {
+  // Basic field validation (excluding password complexity)
+  validateSignup() {
     const schema = Joi.object({
-      id: Joi.string().uuid().required(),
       email: Joi.string().email().required(),
       firstName: Joi.string().required(),
       lastName: Joi.string().required(),
-      isAdmin: Joi.boolean().required(),
+      password: Joi.string().required() // only required here, complexity handled separately
     });
 
-    return schema.validate({
-      id: this.id,
-      email: this.email,
-      firstName: this.firstName,
-      lastName: this.lastName,
-      isAdmin: this.isAdmin,
-    });
-  };
-
-  validateSignup = () => {
-    const schema = Joi.object({
-      firstName: Joi.string().min(2).max(30).required(),
-      lastName: Joi.string().min(2).max(30).required(),
-      email: Joi.string().email().required(),
-      password: Joi.string().required(),
-    });
-
-    return schema.validate({
+    const basicValidation = schema.validate({
       email: this.email,
       password: this.password,
       firstName: this.firstName,
-      lastName: this.lastName,
+      lastName: this.lastName
     });
-  };
 
-  validateLogin = () => {
+    if (basicValidation.error) return basicValidation;
+
+    // Password length check
+    if (this.password.length < 8) {
+      return { error: { details: [{ message: 'Password must be at least 8 characters in length' }] } };
+    }
+
+    // Password complexity check
+    const complexityRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%^&*(),.?":{}|<>])/;
+    if (!complexityRegex.test(this.password)) {
+      return { error: { details: [{ message: 'Password must contain at least one lowercase, one uppercase, one number, and one special character' }] } };
+    }
+
+    return { error: null };
+  }
+
+  validateLogin() {
     const schema = Joi.object({
       email: Joi.string().email().required(),
       password: Joi.string().required(),
@@ -57,17 +53,16 @@ class User {
       email: this.email,
       password: this.password,
     });
-  };
+  }
 
-  validateId = () => {
+  validateId() {
     const schema = Joi.object({
       id: Joi.string().uuid().required(),
     });
 
     const validate = schema.validate({ id: this.id });
-
     if (validate.error) return validate.error.details[0].message;
-  };
+  }
 }
 
 export default User;

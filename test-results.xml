@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="8" failures="5" errors="0" time="0.8023307">
+    <testsuite name="tests/challenge0.test.js" timestamp="2025-08-20T18:22:14.583Z" hostname="Musky" tests="8" failures="5" errors="0" skipped="0" time="0.8023307">
+        <testcase classname="tests/challenge0.test.js" name="InventoryMaster Challenge Tests &gt; Challenge a - Homepage title should be &apos;InventoryMaster&apos;" time="0.069791">
+        </testcase>
+        <testcase classname="tests/challenge0.test.js" name="InventoryMaster Challenge Tests &gt; Challenge b - Signup and login links should be properly configured" time="0.0209774">
+        </testcase>
+        <testcase classname="tests/challenge0.test.js" name="InventoryMaster Challenge Tests &gt; Challenge c - Product model should enforce SKU uniqueness validation" time="0.1916007">
+            <failure message="expected 500 to be 201 // Object.is equality" type="AssertionError">
+AssertionError: expected 500 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 500
+
+ ❯ tests/challenge0.test.js:85:23
+
+            </failure>
+        </testcase>
+        <testcase classname="tests/challenge0.test.js" name="InventoryMaster Challenge Tests &gt; Challenge d - Stock update operation should maintain data integrity" time="0.0809585">
+            <failure message="Cannot read properties of undefined (reading &apos;id&apos;)" type="TypeError">
+TypeError: Cannot read properties of undefined (reading &apos;id&apos;)
+ ❯ tests/challenge0.test.js:160:41
+
+            </failure>
+        </testcase>
+        <testcase classname="tests/challenge0.test.js" name="InventoryMaster Challenge Tests &gt; Challenge e - Reorder level detection should work correctly" time="0.1796627">
+            <failure message="expected [] to have a length of 2 but got +0" type="AssertionError">
+AssertionError: expected [] to have a length of 2 but got +0
+
+- Expected
++ Received
+
+- 2
++ 0
+
+ ❯ tests/challenge0.test.js:317:32
+
+            </failure>
+        </testcase>
+        <testcase classname="tests/challenge0.test.js" name="InventoryMaster Challenge Tests &gt; Challenge f - User can create and manage products with comprehensive validation" time="0.153767">
+            <failure message="expected 500 to be 201 // Object.is equality" type="AssertionError">
+AssertionError: expected 500 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 500
+
+ ❯ tests/challenge0.test.js:392:28
+
+            </failure>
+        </testcase>
+        <testcase classname="tests/challenge0.test.js" name="InventoryMaster Challenge Tests &gt; Challenge g - Password complexity validation for user signup" time="0.0983417">
+        </testcase>
+        <testcase classname="tests/challenge0.test.js" name="InventoryMaster Challenge Tests &gt; Challenge h - Smart Security Question System" time="0.0047206">
+            <failure message="expected 400 to be 201 // Object.is equality" type="AssertionError">
+AssertionError: expected 400 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 400
+
+ ❯ tests/challenge0.test.js:609:28
+
+            </failure>
+        </testcase>
+    </testsuite>
+</testsuites>
